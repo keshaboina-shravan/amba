@@ -1,0 +1,6 @@
+exercises/build/
+obj_dir/
+.DS_Store
+__pycache__/
+_preview-test.html
+.claude/

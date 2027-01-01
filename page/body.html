@@ -1,0 +1,76 @@
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 17h6V3h9v14h9V3h8" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/></svg>AMBA lab</div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" data-v="curve">The curve</button><button role="tab" data-v="data">Follow the data</button><button role="tab" data-v="run">Watch the bus</button><button role="tab" data-v="break">Find the bug</button><button role="tab" data-v="read">What to read</button><button role="tab" data-v="shelf">Resources</button>
+  </nav>
+  <div class="meter"><span id="mt"></span><i><u id="mb"></u></i></div>
+  <button class="theme" id="theme" type="button" hidden></button>
+</header>
+<main style="display:contents">
+<section class="view" id="v-curve">
+  <div class="stage">
+    <div class="headline"><h1>From one clock edge to a working, tested AHB bus</h1>
+      <p id="sum"></p>
+      <div class="key"><span><svg viewBox="0 0 14 14"><circle class="mk" cx="7" cy="7" r="5"/></svg>lesson, a picture that moves</span><span><svg viewBox="0 0 14 14"><rect class="mk" x="2" y="2" width="10" height="10" rx="1.5"/></svg>broken file to fix</span></div></div>
+    <svg id="curve" viewBox="0 0 1080 560" role="group" aria-label="Learning curve: nine stages rising in difficulty, then a final project"></svg>
+    <div class="slist" id="slist"></div>
+  </div>
+  <aside class="side" id="info" aria-live="polite"></aside>
+</section>
+<section class="view" id="v-lesson"><div class="les">
+  <div class="lh"><button class="btn" id="lx">← Stages</button><div><h2 id="lt"></h2><p class="sub" id="lsub"></p></div><div class="dots" id="ld"></div></div>
+  <div class="lp" id="lp"></div>
+  <div class="say"><div aria-live="polite"><div class="h" id="lhh"></div><div class="w" id="lw"></div></div><div class="nav"><button class="btn" id="lb" aria-label="Previous step">←</button><button class="btn go" id="ln">Next →</button></div></div>
+</div></section>
+<section class="view" id="v-data">
+  <div class="ctl"><div><h2>Follow the data</h2><p class="sub">One byte, from the program to where it is going.</p></div>
+    <div class="opt" id="jo"></div>
+    <div><h3 style="margin-bottom:5px">Length of the trip</h3><div class="trip" id="jt"></div></div>
+    <div><h3 style="margin-bottom:5px">What the chip reads off the wires</h3><div class="know" id="jk"></div></div>
+    <div><h3 style="margin-bottom:5px">Which 8 of the 32 data wires</h3><div class="lanes" id="jl"></div></div>
+    <p class="sub">The speeds and addresses are examples. Here PCLK is made from HCLK, so their edges line up. If two clocks are unrelated, the signals also need <a href="https://zipcpu.com/blog/2017/10/20/cdc.html" target="_blank" rel="noopener">a synchroniser or a FIFO ↗</a>.</p></div>
+  <div class="show"><div class="sys" id="js"></div>
+    <div class="say"><div aria-live="polite"><div class="h" id="jh"></div><div class="w" id="jw"></div></div><div class="nav"><button class="btn" id="jb" aria-label="Previous step">←</button><button class="btn go" id="jp">Play</button><button class="btn" id="jn" aria-label="Next step">→</button></div></div>
+    <div class="wavebox" id="jv"></div></div>
+</section>
+<section class="view" id="v-run">
+  <div class="ctl"><div><h2>Watch the bus</h2><p class="sub">Each transfer keeps one colour. Follow it from address to data.</p></div>
+    <div class="sc" id="scs"></div><div class="opt" id="opts"></div><p class="sub" id="ref"></p></div>
+  <div class="show"><div class="sys" id="sys"></div>
+    <div class="say"><div class="t" id="tt"></div><div class="w" id="say" aria-live="polite"></div><div class="nav"><button class="btn" id="bk" aria-label="Previous cycle">←</button><button class="btn go" id="pl">Play</button><button class="btn" id="nx" aria-label="Next cycle">→</button></div></div>
+    <div class="wavebox" id="wv"></div></div>
+</section>
+<section class="view" id="v-break">
+  <div class="ctl"><div><h2>Find the bug</h2><p class="sub">Each one breaks one rule. Click the line, or the clock cycle, where it goes wrong.</p></div><div class="sc pz" id="pzs"></div></div>
+  <div class="desk"><div><h2 id="pt"></h2><p class="ask" id="pa"></p></div><div class="wavebox" id="pw"></div><div class="term" id="term" aria-live="polite"></div></div>
+</section>
+<section class="view" id="v-read">
+  <div class="books"><div><h2 id="rh"></h2><div class="legend"><span><i class="read"></i>read</span><span><i class="look"></i>look up when needed</span><span><i></i>skip</span></div></div><div id="books" style="display:grid;gap:20px"></div><div class="peek" id="peek">Point at a page to see what is on it.</div></div>
+  <aside class="side"><h2>AHB or AHB-Lite?</h2><p class="sub" style="margin-top:6px">Almost the same bus. AHB-Lite removes the fight over who goes next.</p>
+   <svg class="vs" viewBox="0 0 330 128" role="img" aria-label="AHB 1999: several managers and an arbiter share one bus. AHB-Lite: one manager owns the bus.">
+    <text x="78" y="12" style="font-weight:800">AHB, 1999</text><text x="250" y="12" style="font-weight:800">AHB-Lite</text>
+    <rect x="4" y="22" width="44" height="26" rx="6"/><text x="26" y="39">CPU</text><rect x="54" y="22" width="44" height="26" rx="6"/><text x="76" y="39">DMA</text><rect x="102" y="22" width="60" height="26" rx="6" style="fill:var(--hot-soft)"/><text x="132" y="39">arbiter</text>
+    <path d="M26 48V70M76 48V70M132 48V70M4 70H158M30 70V92M80 70V92M130 70V92"/><rect x="8" y="92" width="44" height="26" rx="6"/><rect x="58" y="92" width="44" height="26" rx="6"/><rect x="108" y="92" width="44" height="26" rx="6"/><text x="30" y="109">RAM</text><text x="80" y="109">ROM</text><text x="130" y="109">APB</text>
+    <rect x="228" y="22" width="44" height="26" rx="6"/><text x="250" y="39">CPU</text><path d="M250 48V70M176 70H324M202 70V92M250 70V92M298 70V92"/><rect x="180" y="92" width="44" height="26" rx="6"/><rect x="228" y="92" width="44" height="26" rx="6"/><rect x="276" y="92" width="44" height="26" rx="6"/><text x="202" y="109">RAM</text><text x="250" y="109">ROM</text><text x="298" y="109">APB</text></svg>
+   <table class="cmp"><tr><th></th><th>AHB, 1999</th><th>AHB-Lite</th></tr>
+    <tr><td>Managers</td><td>several</td><td>one per bus</td></tr>
+    <tr><td>Asking for the bus</td><td>HBUSREQ, HGRANT</td><td>not needed</td></tr>
+    <tr><td>Answers</td><td>OKAY, ERROR, RETRY, SPLIT</td><td>OKAY, ERROR</td></tr>
+    <tr><td>Moving data</td><td colspan="2"><b>the same:</b> two phases, bursts, HREADY</td></tr></table>
+   <p class="sub" style="margin:8px 0 22px">To use several managers with AHB-Lite, give each its own layer and join them in the interconnect. The 2021 file says AHB for both AHB-Lite and AHB5.</p>
+   <h2>1999 to 2021</h2><p class="sub" style="margin-top:6px">Your three PDFs are one bus at three ages. Learn the 2021 words first.</p>
+   <div class="era">
+    <div><b>Renamed</b><s>master, slave</s> → Manager, Subordinate</div>
+    <div><b>In the 1999 file only</b>HBUSREQ, HGRANT, SPLIT and RETRY. The 2021 file leaves the design of multi-manager arbitration to the interconnect.</div>
+    <div><b>New since 1999</b>HREADYOUT, write strobes (HWSTRB), exclusive access (HEXCL), secure transfers (HNONSEC), parity checks.</div>
+    <div><b>Same as ever</b>Address phase, then data phase. HREADY low means wait. Two-cycle ERROR. The 1KB rule.</div>
+    <div><b>One more to get</b>The 1999 file has the original APB, with no PREADY or PSLVERR. The 2023 APB spec has both, and is free: <a href="https://documentation-service.arm.com/static/63fe2c1356ea36189d4e79f3" target="_blank" rel="noopener" style="color:var(--blue)">ARM IHI 0024E ↗</a></div>
+   </div></aside>
+</section>
+<section class="view" id="v-shelf">
+  <div class="books sh"><h2>Resources for each stage</h2><p class="sub" style="margin-top:4px">Pick a number to see one stage. A filled box means the resource helps there. ★ marks my top picks.</p><div id="shelf"></div>
+  <p class="skip"><b>Left out:</b> ChipDev, because it has shut down. Arm's Introduction to SoC kit, because its labs need an FPGA board and Windows or Linux.</p></div>
+  <aside class="side" id="rinfo" aria-live="polite"></aside>
+</section>
+</main>
+<footer class="bot"><span>Next up</span><b id="nt"></b><button class="btn" id="ng">Show me</button></footer>
