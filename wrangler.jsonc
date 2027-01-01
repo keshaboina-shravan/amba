@@ -1,0 +1,8 @@
+{
+  // Cloudflare settings: serve the public folder at amba.<account>.workers.dev
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "amba",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public" }
+}

@@ -1,4 +1,4 @@
-"""Build the one-file page:  python3 page/make.py index.html
+"""Build the one-file page:  python3 page/make.py public/index.html
 Runs every exercise with Verilator first, so the page only ever shows real results."""
 import base64, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
